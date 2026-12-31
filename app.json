@@ -3,6 +3,7 @@
     "name": "wagebook-react-native",
     "slug": "wagebook-react-native",
     "version": "1.0.0",
+    "scheme": "wagebook",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -21,6 +22,12 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
-    }
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }

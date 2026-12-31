@@ -1,0 +1,106 @@
+# Application Architecture
+
+## Runtime entry point
+
+Expo Router is the application entry point:
+
+- [package.json](../../package.json) declares `expo-router/entry`.
+- [src/app/_layout.tsx](../../src/app/_layout.tsx) defines the root stack.
+- [src/app/(tabs)/_layout.tsx](../../src/app/(tabs)/_layout.tsx) defines the tab navigator.
+
+[App.tsx](../../App.tsx) and [index.ts](../../index.ts) are legacy entry artifacts and are not used by the Expo Router entry point.
+
+## Navigation
+
+The current route hierarchy is:
+
+```text
+Root Stack
+└── (tabs)
+    ├── index: Attendance
+    ├── companies: Companies
+    ├── reports: Reports
+    └── backup: Backup & Sync
+```
+
+Typed routes are enabled by the Expo experiment configuration. The `wagebook://` scheme is registered for future deep links.
+
+### Navigation decisions
+
+- Keep Expo Router for file-based routing and deep-link support.
+- Keep route files thin and delegate screen composition to components under `src/components/`.
+- Use route layouts for navigation chrome.
+- Avoid direct imports from React Navigation in SDK 58 and later.
+- Add deeper routes for companies, worker detail, attendance history, and reports when those features become real.
+
+The tab implementation currently uses Expo Router's JavaScript `Tabs` navigator. A native-tab migration should be considered only as a UX enhancement after core workflows are stable.
+
+## Screens and components
+
+- [AppScreen](../../src/components/AppScreen.tsx) provides the top safe-area wrapper and custom title bar.
+- [AttendanceScreen](../../src/components/AttendanceScreen.tsx) contains the attendance prototype.
+- [PlaceholderScreen](../../src/components/PlaceholderScreen.tsx) provides placeholder content for incomplete tabs.
+
+Route files remain one-step delegates. This separation makes route names and reusable screen implementations easy to evolve.
+
+## State management
+
+The application currently has no application state system.
+
+Static presentation values live in constants or JSX. This is appropriate for the current prototype but is not sufficient for a production attendance workflow. State ownership should follow the data boundary:
+
+| Data | Recommended owner |
+|---|---|
+| Draft form values | Screen or form state |
+| Attendance and company records | Local persistence |
+| Remote server cache | React Query or an equivalent server-state library |
+| Authentication credentials | SecureStore |
+| App-wide feature preferences | A small persisted store |
+
+Do not introduce a global state library until duplicated state, cross-screen synchronization, or complex asynchronous cache behavior creates a concrete need.
+
+## Persistence and API
+
+No API client or persistence implementation exists.
+
+SQLite is the preferred candidate for structured attendance, company, worker, and report data because the application needs relationships and queryable history. AsyncStorage is not appropriate for sensitive credentials or relational wage data.
+
+When remote data is introduced:
+
+- Prefer the native `fetch` API.
+- Centralize request URLs and environment configuration.
+- Preserve typed API errors and HTTP status codes.
+- Use React Query for server-state caching, deduplication, mutations, and invalidation.
+- Keep secrets outside `EXPO_PUBLIC_*` variables.
+
+## Styling
+
+NativeWind and Tailwind utility classes provide styling. The styling implementation is currently ad hoc:
+
+- Colors and spacing are repeated throughout JSX.
+- No centralized theme entry point exists.
+- Typography, radius, and shadows are not represented as reusable tokens.
+- There are no shared Button, Text, EmptyState, or form primitives.
+
+Before adding more screens, create one design-system source of truth and promote repeated values and components gradually. NativeWind should remain a convenience for layout and existing utility conventions; the reusable primitives should expose variants and accessibility contracts rather than expose implementation styles.
+
+## Error handling
+
+No application root error boundary or crash-reporting integration exists. Add these before real persistence or API synchronization:
+
+- A root error boundary
+- Screen-level loading, error, empty, and content states
+- Typed API and persistence errors
+- Inline mutation errors that preserve drafts
+- Structured local logging
+- Optional crash reporting for production builds
+
+## Performance and scalability
+
+Current scale is small enough for static components and `ScrollView`. Before data-driven catalogs or histories are added:
+
+- Use `FlatList` or `SectionList` for large or unknown-length datasets.
+- Use stable keys and pre-sized row layouts where practical.
+- Memoize derived report and wage calculations.
+- Virtualize worker and attendance histories.
+- Split routes and domain modules before a monolithic screen grows further.
