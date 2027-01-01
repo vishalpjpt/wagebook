@@ -6,8 +6,9 @@ WageBook is an Expo and React Native mobile application for wage and attendance 
 
 The application is in prototype stage:
 
-- Attendance UI is implemented with static values.
-- Company, report, and backup sections are placeholders.
+- Attendance provides an interactive local prototype for date selection, company selection, daily/hourly/piece-rate entries, overtime, entry editing, and removal. It starts with illustrative history and an empty current day; logs and calculations are in-memory only.
+- The Companies tab provides an interactive local prototype for browsing, adding, editing, selecting, and removing sample company profiles, including daily and hourly overtime rates. Company profiles are shared with Attendance in memory; changes are not persisted.
+- Reports and backup sections remain placeholders.
 - No remote API or local persistence is implemented.
 - No application state library or server-state library is configured.
 - Automated application tests do not exist.
@@ -30,12 +31,12 @@ The app uses Continuous Native Generation and Expo Go compatibility. No committe
 ### Implemented
 
 - Four-tab navigation: Attendance, Companies, Reports, and Backup & Sync
-- Attendance screen shell
-- Static date strip
-- Static monthly earnings summary
-- Static company assignment card
-- Static attendance action controls
-- Today's entries empty state
+- Attendance screen with a selectable date strip and calendar
+- Local monthly earnings summary and per-date attendance ledger
+- Company selector and wage-type-specific attendance controls
+- Daily presence, half-day, absence, and overtime controls
+- Timed/manual hourly shifts and piece-rate quantity entries
+- Attendance entry editing and removal
 
 ### Not yet implemented
 

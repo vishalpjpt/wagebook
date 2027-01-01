@@ -38,7 +38,9 @@ The tab implementation currently uses Expo Router's JavaScript `Tabs` navigator.
 ## Screens and components
 
 - [AppScreen](../../src/components/AppScreen.tsx) provides the top safe-area wrapper and custom title bar.
-- [AttendanceScreen](../../src/components/AttendanceScreen.tsx) contains the attendance prototype.
+- [AttendanceScreen](../../src/components/AttendanceScreen.tsx) contains the interactive attendance prototype, with calculations in [attendance utilities](../../src/utils/attendance.ts).
+- [CompaniesScreen](../../src/components/CompaniesScreen.tsx) contains the interactive companies prototype.
+- [CompaniesProvider](../../src/context/companies-context.tsx) shares in-memory company profiles and the active company between the Attendance and Companies tabs.
 - [PlaceholderScreen](../../src/components/PlaceholderScreen.tsx) provides placeholder content for incomplete tabs.
 
 Route files remain one-step delegates. This separation makes route names and reusable screen implementations easy to evolve.
@@ -47,7 +49,7 @@ Route files remain one-step delegates. This separation makes route names and reu
 
 The application currently has no application state system.
 
-Static presentation values live in constants or JSX. This is appropriate for the current prototype but is not sufficient for a production attendance workflow. State ownership should follow the data boundary:
+Static presentation values live in constants or JSX. Company profiles and active-company selection are shared in tab-scoped memory so Companies edits (including overtime rates) immediately affect Attendance. Attendance logs, timer state, and date selection remain screen-local and are not persisted. The attendance controls mirror the web prototype's daily, hourly, and piece-rate interactions, but remain demonstrative rather than production workflows. State ownership should follow the data boundary:
 
 | Data | Recommended owner |
 |---|---|

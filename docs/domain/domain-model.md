@@ -13,6 +13,10 @@ Examples of prototype values:
 - Half-day wage: ₹375
 - Overtime wage: ₹120 per hour
 
+The Attendance and Companies tabs use illustrative profiles and temporary in-memory state. Company edits and active-company selection are shared between the tabs; attendance logs start with generated sample history and an empty current day. Attendance supports daily present/half-day/absent entries with overtime, hourly shifts, piece counts, date selection, and entry editing/removal.
+
+The overtime behavior mirrors the latest web prototype: daily overtime uses the company's configured hourly overtime rate; hourly overtime uses its configured rate when greater than zero, otherwise the normal hourly rate. Hourly entries record the effective overtime rate snapshot so later company-rate edits do not change the rate used by that entry. Daily and hourly amounts, sample records, and all edits remain prototype-only and are not confirmed production business rules. State resets when the app restarts. The rate-history helper text mirrors the web reference and does not establish a confirmed historical-rate policy.
+
 ## Initial domain entities
 
 The following entities should be modeled before production attendance workflows are implemented:
