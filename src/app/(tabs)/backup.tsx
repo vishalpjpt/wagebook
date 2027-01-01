@@ -1,5 +1,5 @@
-import PlaceholderScreen from '../../components/PlaceholderScreen';
+import BackupScreen from '../../components/BackupScreen';
 
 export default function BackupRoute() {
-  return <PlaceholderScreen title="Backup & Sync" />;
+  return <BackupScreen />;
 }

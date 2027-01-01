@@ -23,6 +23,10 @@ The Reports tab mirrors the web prototype using generated sample attendance rath
 
 The report supports one calendar month or a custom inclusive date range capped at 12 months. Attendance entries for absent days remain visible in the ledger and CSV but do not contribute to earned totals, worked days, hours, pieces, or chart buckets. Worked days count distinct dates, including multiple entries on a date only once; average earnings are total earnings divided by those worked dates. Shorter custom ranges group chart values by week, while ranges longer than 45 days group by month. Ledger rows open Attendance at the selected date and company. CSV export shares a generated file, and Copy Slip writes the current summary to the device clipboard.
 
+## Backup prototype
+
+The Backup & Sync tab follows the web screen's layout but does not claim to back up the mobile database: SQLite has no business tables yet, Attendance logs remain screen-local, and Google Drive authentication/upload is not configured. The JSON export contains the in-memory company profiles plus generated sample attendance logs, and is shared as a file; it is not a restorable SQLite snapshot. Backup history rows are illustrative and their restore action explains that no restore occurs. Reset Sample Data restores only the shared default company profiles; screen-local Attendance entries are not changed. Currency remains INR in the mobile prototype, and the ad-layout buttons change only their local preview state.
+
 ## Confirmed rules for future persistence
 
 The following choices are confirmed for schema design, but are not implemented in the current database foundation:

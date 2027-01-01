@@ -41,6 +41,7 @@ The tab implementation currently uses Expo Router's JavaScript `Tabs` navigator.
 - [AttendanceScreen](../../src/components/AttendanceScreen.tsx) contains the interactive attendance prototype, with calculations in [attendance utilities](../../src/utils/attendance.ts).
 - [CompaniesScreen](../../src/components/CompaniesScreen.tsx) contains the interactive companies prototype.
 - [ReportsScreen](../../src/components/ReportsScreen.tsx) contains a local, sample-data reports prototype; period and company controls, chart selection, export, copy, and ledger navigation are screen-local.
+- [BackupScreen](../../src/components/BackupScreen.tsx) exports generated sample data as JSON; cloud sync and snapshot restore remain informational because neither is connected to real persisted data.
 - [CompaniesProvider](../../src/context/companies-context.tsx) shares in-memory company profiles and the active company between the Attendance and Companies tabs.
 - [DatabaseProvider](../../src/db/database-provider.tsx) opens and configures the native SQLite database before rendering routes.
 - [PlaceholderScreen](../../src/components/PlaceholderScreen.tsx) provides placeholder content for incomplete tabs.
@@ -51,7 +52,7 @@ Route files remain one-step delegates. This separation makes route names and reu
 
 The application currently has no application state system.
 
-Static presentation values live in constants or JSX. Company profiles and active-company selection are shared in tab-scoped memory so Companies edits (including overtime rates) immediately affect Attendance. Attendance logs, timer state, and date selection remain screen-local and are not persisted. The Reports prototype creates a separate sample-log fixture and does not read or modify Attendance's current in-memory log state. The attendance controls mirror the web prototype's daily, hourly, and piece-rate interactions, but remain demonstrative rather than production workflows. State ownership should follow the data boundary:
+Static presentation values live in constants or JSX. Company profiles and active-company selection are shared in tab-scoped memory so Companies edits (including overtime rates) immediately affect Attendance. Attendance logs, timer state, and date selection remain screen-local and are not persisted. The Reports and Backup prototypes use generated sample logs and do not read or modify Attendance's current in-memory log state. Backup JSON exports include the current in-memory company profiles and generated demo logs; Google Drive sync and history restore are not implemented. The attendance controls mirror the web prototype's daily, hourly, and piece-rate interactions, but remain demonstrative rather than production workflows. State ownership should follow the data boundary:
 
 | Data | Recommended owner |
 |---|---|

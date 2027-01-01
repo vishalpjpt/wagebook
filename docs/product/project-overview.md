@@ -9,7 +9,7 @@ The application is in prototype stage:
 - Attendance provides an interactive local prototype for date selection, company selection, daily/hourly/piece-rate entries, overtime, entry editing, and removal. It starts with illustrative history and an empty current day; logs and calculations are in-memory only.
 - The Companies tab provides an interactive local prototype for browsing, adding, editing, selecting, and removing sample company profiles, including daily and hourly overtime rates. Company profiles are shared with Attendance in memory; changes are not persisted.
 - Reports now provide a local demo summary, period/company filters, earnings chart, CSV/share and copy actions, and a sample attendance ledger. Report records are illustrative and are not connected to saved attendance.
-- Backup and sync remains a placeholder.
+- Backup & Sync provides a demo-data JSON export and prototype controls; it does not upload to Google Drive or restore persisted attendance.
 - No remote API or local persistence is implemented.
 - No application state library or server-state library is configured.
 - Automated application tests do not exist.
@@ -45,7 +45,7 @@ The app uses Continuous Native Generation and Expo Go compatibility. No committe
 - Attendance persistence
 - Wage calculations from real data
 - Overtime calculation and editing
-- Backup and synchronization
+- Production backup, restore, and synchronization
 - Authentication
 - Remote API integration
 - Offline support
