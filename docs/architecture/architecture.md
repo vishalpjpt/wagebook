@@ -41,6 +41,7 @@ The tab implementation currently uses Expo Router's JavaScript `Tabs` navigator.
 - [AttendanceScreen](../../src/components/AttendanceScreen.tsx) contains the interactive attendance prototype, with calculations in [attendance utilities](../../src/utils/attendance.ts).
 - [CompaniesScreen](../../src/components/CompaniesScreen.tsx) contains the interactive companies prototype.
 - [CompaniesProvider](../../src/context/companies-context.tsx) shares in-memory company profiles and the active company between the Attendance and Companies tabs.
+- [DatabaseProvider](../../src/db/database-provider.tsx) opens and configures the native SQLite database before rendering routes.
 - [PlaceholderScreen](../../src/components/PlaceholderScreen.tsx) provides placeholder content for incomplete tabs.
 
 Route files remain one-step delegates. This separation makes route names and reusable screen implementations easy to evolve.
@@ -63,7 +64,9 @@ Do not introduce a global state library until duplicated state, cross-screen syn
 
 ## Persistence and API
 
-No API client or persistence implementation exists.
+The app has a basic local SQLite foundation on iOS and Android. The root [DatabaseProvider](../../src/db/database-provider.tsx) opens `wagebook.db`, enables WAL mode and foreign-key enforcement, and blocks route rendering until connection setup succeeds. Initialization failures are shown with a retry action; the database is never deleted or recreated as a fallback.
+
+No schema, tables, migration registry, or production persistence feature has been added. The database remains at SQLite `user_version = 0`, and the current company and attendance prototypes continue to use in-memory state and illustrative data. The provider is intentionally bypassed on web; web persistence requires separate setup and is out of scope.
 
 SQLite is the preferred candidate for structured attendance, company, worker, and report data because the application needs relationships and queryable history. AsyncStorage is not appropriate for sensitive credentials or relational wage data.
 
@@ -88,7 +91,7 @@ Before adding more screens, create one design-system source of truth and promote
 
 ## Error handling
 
-No application root error boundary or crash-reporting integration exists. Add these before real persistence or API synchronization:
+No application root error boundary or crash-reporting integration exists. The SQLite bootstrap has its own loading, initialization-error, and retry states. Before real persistence or API synchronization, add:
 
 - A root error boundary
 - Screen-level loading, error, empty, and content states
