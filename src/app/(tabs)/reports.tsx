@@ -1,5 +1,5 @@
-import PlaceholderScreen from '../../components/PlaceholderScreen';
+import ReportsScreen from '../../components/ReportsScreen';
 
 export default function ReportsRoute() {
-  return <PlaceholderScreen title="Reports" />;
+  return <ReportsScreen />;
 }

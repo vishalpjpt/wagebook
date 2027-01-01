@@ -17,6 +17,12 @@ The Attendance and Companies tabs use illustrative profiles and temporary in-mem
 
 The overtime behavior mirrors the latest web prototype: daily overtime uses the company's configured hourly overtime rate; hourly overtime uses its configured rate when greater than zero, otherwise the normal hourly rate. Hourly entries record the effective overtime rate snapshot so later company-rate edits do not change the rate used by that entry. Daily and hourly amounts, sample records, and all edits remain prototype-only. State resets when the app restarts.
 
+## Reports prototype
+
+The Reports tab mirrors the web prototype using generated sample attendance rather than persisted or live attendance. Report totals, chart buckets, and exported CSV rows are therefore illustrative and must not be used for payroll decisions. Company names and active/archived filtering come from the in-memory company profiles.
+
+The report supports one calendar month or a custom inclusive date range capped at 12 months. Attendance entries for absent days remain visible in the ledger and CSV but do not contribute to earned totals, worked days, hours, pieces, or chart buckets. Worked days count distinct dates, including multiple entries on a date only once; average earnings are total earnings divided by those worked dates. Shorter custom ranges group chart values by week, while ranges longer than 45 days group by month. Ledger rows open Attendance at the selected date and company. CSV export shares a generated file, and Copy Slip writes the current summary to the device clipboard.
+
 ## Confirmed rules for future persistence
 
 The following choices are confirmed for schema design, but are not implemented in the current database foundation:

@@ -161,11 +161,28 @@ function formatEntryDetails(log: AttendanceLog): string {
   }`;
 }
 
-export default function AttendanceScreen() {
+interface AttendanceScreenProps {
+  initialDate?: string;
+  reportNavigationId?: string;
+}
+
+export default function AttendanceScreen({
+  initialDate,
+  reportNavigationId,
+}: AttendanceScreenProps) {
   const router = useRouter();
   const todayKey = toDateKey(new Date());
   const { activeCompanyId, companies, setActiveCompanyId } = useCompanies();
-  const [selectedDate, setSelectedDate] = useState(todayKey);
+  const [dateOverride, setDateOverride] = useState<{
+    date: string;
+    reportNavigationId?: string;
+  } | null>(null);
+  const selectedDate =
+    dateOverride && dateOverride.reportNavigationId === reportNavigationId
+      ? dateOverride.date
+      : initialDate ?? todayKey;
+  const setSelectedDate = (date: string) =>
+    setDateOverride({ date, reportNavigationId });
   const [logs, setLogs] = useState<AttendanceLog[]>(createSampleAttendanceLogs);
   const [activeTimer, setActiveTimer] = useState<ActiveTimer | null>(null);
   const [timerTick, setTimerTick] = useState(0);
